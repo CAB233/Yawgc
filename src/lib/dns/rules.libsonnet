@@ -82,13 +82,13 @@
         server: 'dns-fakeip',
       },
       {
-        clash_mode: '全局',
-        server: 'dns-google',
-      },
-      {
         // Must resolve directly
         domain: 'cloudflare-ech.com',
         server: 'dns-local',
+      },
+      {
+        clash_mode: '全局',
+        server: 'dns-google',
       },
       // Ref: https://crzidea.com/#/article/introducing-crzidea-doh
       {
