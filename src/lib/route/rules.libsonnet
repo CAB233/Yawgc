@@ -28,6 +28,13 @@
         action: 'hijack-dns',
       },
       {
+        // Private IPs are directly bypassed by the kernel during the prematch.
+        // Even in global mode, it won't accidentally use a proxy.
+        rule_set: 'ip/private',
+        action: 'bypass',
+        outbound: '直连',
+      },
+      {
         clash_mode: '全局',
         outbound: '代理',
       },
