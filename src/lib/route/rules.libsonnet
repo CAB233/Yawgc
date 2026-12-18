@@ -59,8 +59,11 @@
         action: 'resolve',
       },
       {
-        rule_set: 'ip/cn',
-        ip_is_private: true,
+        rule_set: [
+          'ip/private',
+          'ip/cn',
+        ],
+        action: 'bypass',
         outbound: '直连',
       },
       {
