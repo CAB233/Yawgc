@@ -35,16 +35,36 @@
         action: 'predefined',
         rcode: 'NOERROR',
       },
+      // AdGuard Home responds with zero IP address as a default.
+      {
+        rule_set: [
+          'domain/adguard-dns-filter',
+          'domain/awavenue-ads-rule',
+        ],
+        query_type: 'A',
+        action: 'predefined',
+        answer: [
+          '*. 3600 IN A 0.0.0.0',
+        ],
+      },
+      {
+        rule_set: [
+          'domain/adguard-dns-filter',
+          'domain/awavenue-ads-rule',
+        ],
+        query_type: 'AAAA',
+        action: 'predefined',
+        answer: [
+          '*. 3600 IN AAAA ::',
+        ],
+      },
       {
         rule_set: [
           'domain/adguard-dns-filter',
           'domain/awavenue-ads-rule',
         ],
         action: 'predefined',
-        answer: [
-          '*. 3600 IN A 127.0.0.1',
-          '*. 3600 IN AAAA ::1',
-        ],
+        rcode: 'NOERROR',
       },
       {
         // Must realip
