@@ -2,14 +2,24 @@
   route: {
     rule_set: [
       {
-        tag: [
-          'domain/adguard-dns-filter',
-          'domain/awavenue-ads-rule',
-          'domain/geolocation-!cn',
-          'domain/private',
-        ],
+        tag: 'domain/adguard-dns-filter',
         type: 'remote',
-        url: 'https://testingcf.jsdelivr.net/gh/cab233/yawgrs@artifacts/{tag}.srs',
+        url: 'https://testingcf.jsdelivr.net/gh/jinndi/adguard-filter-list-srs@main/adguard-filter-list.srs',
+      },
+      {
+        tag: 'domain/awavenue-ads-rule',
+        type: 'remote',
+        url: 'https://testingcf.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@main/Filters/AWAvenue-Ads-Rule-Singbox.json',
+      },
+      {
+        tag: 'domain/geolocation-!cn',
+        type: 'remote',
+        url: 'https://testingcf.jsdelivr.net/gh/CAB233/sing-geosite-lite@rule-set/geosite-geolocation-!cn.srs',
+      },
+      {
+        tag: 'domain/private',
+        type: 'remote',
+        url: 'https://testingcf.jsdelivr.net/gh/CAB233/sing-geosite-lite@rule-set/geosite-private.srs',
       },
       {
         tag: 'ip/cn',
