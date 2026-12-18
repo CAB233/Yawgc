@@ -41,6 +41,7 @@
       {
         port: 123,
         network: 'udp',
+        action: 'bypass',
         outbound: '直连',
       },
       {
@@ -50,6 +51,7 @@
           '.cm.steampowered.com',
           '.steamserver.net',
         ],
+        action: 'bypass',
         outbound: '直连',
       },
       {
