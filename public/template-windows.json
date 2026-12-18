@@ -57,15 +57,30 @@
         "rcode": "NOERROR"
       },
       {
+        "query_type": "A",
         "rule_set": [
           "domain/adguard-dns-filter",
           "domain/awavenue-ads-rule"
         ],
         "action": "predefined",
-        "answer": [
-          "*.\t3600\tIN\tA\t127.0.0.1",
-          "*.\t3600\tIN\tAAAA\t::1"
-        ]
+        "answer": "*.\t3600\tIN\tA\t0.0.0.0"
+      },
+      {
+        "query_type": "AAAA",
+        "rule_set": [
+          "domain/adguard-dns-filter",
+          "domain/awavenue-ads-rule"
+        ],
+        "action": "predefined",
+        "answer": "*.\t3600\tIN\tAAAA\t::"
+      },
+      {
+        "rule_set": [
+          "domain/adguard-dns-filter",
+          "domain/awavenue-ads-rule"
+        ],
+        "action": "predefined",
+        "rcode": "NOERROR"
       },
       {
         "rule_set": "domain/private",
@@ -80,12 +95,12 @@
         "rewrite_ttl": 1
       },
       {
-        "clash_mode": "全局",
-        "server": "dns-google"
-      },
-      {
         "domain": "cloudflare-ech.com",
         "server": "dns-local"
+      },
+      {
+        "clash_mode": "全局",
+        "server": "dns-google"
       },
       {
         "rule_set": "domain/geolocation-!cn",
@@ -109,7 +124,6 @@
   "http_clients": [
     {
       "tag": "clients-proxy",
-      "engine": "go",
       "version": 2,
       "detour": "代理",
       "stream_receive_window": 0,
@@ -171,12 +185,18 @@
         "action": "hijack-dns"
       },
       {
+        "rule_set": "ip/private",
+        "action": "bypass",
+        "outbound": "直连"
+      },
+      {
         "clash_mode": "全局",
         "outbound": "代理"
       },
       {
         "network": "udp",
         "port": 123,
+        "action": "bypass",
         "outbound": "直连"
       },
       {
@@ -184,6 +204,7 @@
           ".cm.steampowered.com",
           ".steamserver.net"
         ],
+        "action": "bypass",
         "outbound": "直连"
       },
       {
@@ -200,8 +221,11 @@
         "action": "resolve"
       },
       {
-        "ip_is_private": true,
-        "rule_set": "ip/cn",
+        "rule_set": [
+          "ip/private",
+          "ip/cn"
+        ],
+        "action": "bypass",
         "outbound": "直连"
       },
       {
@@ -213,13 +237,23 @@
     "rule_set": [
       {
         "type": "remote",
-        "tag": [
-          "domain/adguard-dns-filter",
-          "domain/awavenue-ads-rule",
-          "domain/geolocation-!cn",
-          "domain/private"
-        ],
-        "url": "https://testingcf.jsdelivr.net/gh/cab233/yawgrs@artifacts/{tag}.srs"
+        "tag": "domain/adguard-dns-filter",
+        "url": "https://testingcf.jsdelivr.net/gh/jinndi/adguard-filter-list-srs@main/adguard-filter-list.srs"
+      },
+      {
+        "type": "remote",
+        "tag": "domain/awavenue-ads-rule",
+        "url": "https://testingcf.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@main/Filters/AWAvenue-Ads-Rule-Singbox.json"
+      },
+      {
+        "type": "remote",
+        "tag": "domain/geolocation-!cn",
+        "url": "https://testingcf.jsdelivr.net/gh/CAB233/sing-geosite-lite@rule-set/geosite-geolocation-!cn.srs"
+      },
+      {
+        "type": "remote",
+        "tag": "domain/private",
+        "url": "https://testingcf.jsdelivr.net/gh/CAB233/sing-geosite-lite@rule-set/geosite-private.srs"
       },
       {
         "type": "remote",
@@ -230,6 +264,28 @@
         "type": "remote",
         "tag": "ip/telegram",
         "url": "https://testingcf.jsdelivr.net/gh/Loyalsoldier/geoip@release/srs/telegram.srs"
+      },
+      {
+        "tag": "ip/private",
+        "rules": [
+          {
+            "ip_cidr": [
+              "0.0.0.0/8",
+              "10.0.0.0/8",
+              "100.64.0.0/10",
+              "127.0.0.0/8",
+              "169.254.0.0/16",
+              "172.16.0.0/12",
+              "192.168.0.0/16",
+              "224.0.0.0/3",
+              "::/128",
+              "::1/128",
+              "fc00::/7",
+              "fe80::/10",
+              "ff00::/8"
+            ]
+          }
+        ]
       }
     ],
     "final": "代理",
